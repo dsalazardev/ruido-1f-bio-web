@@ -20,7 +20,7 @@ const ImpactoSection = ({ setSectionRef, onImageClick }: { setSectionRef: (el: H
         <section
             id="impacto"
             ref={setSectionRef}
-            className="w-full"
+            className="w-full min-h-screen flex flex-col justify-center"
         >
             <FadeInSection>
                 <div className="container mx-auto">

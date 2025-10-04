@@ -9,7 +9,7 @@ const Ruido1fSection = ({ setSectionRef }: { setSectionRef: (el: HTMLElement | n
         <section
             id="ruido-1f"
             ref={setSectionRef}
-            className="w-full"
+            className="w-full min-h-screen flex flex-col justify-center"
         >
             <FadeInSection>
                 <div className="container mx-auto">

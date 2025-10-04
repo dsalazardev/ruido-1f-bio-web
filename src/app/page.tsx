@@ -32,6 +32,7 @@ type Section = {
   component: React.FC<{
     setSectionRef: (el: HTMLElement | null) => void;
     onImageClick: (src: string) => void;
+    onStartPresentation?: () => void;
   }>;
 };
 
@@ -134,6 +135,7 @@ export default function Home() {
               key={id}
               setSectionRef={(el) => setSectionRef(el, index)}
               onImageClick={handleImageClick}
+              {...(id === "home" && { onStartPresentation: handleStartPresentation })}
             />
           ))}
         </main>

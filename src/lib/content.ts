@@ -1,3 +1,4 @@
+
 export const homeContent = {
     title: "Análisis y Mitigación del Ruido de Parpadeo (1/f)",
     subtitle: "en Señales Biomédicas",

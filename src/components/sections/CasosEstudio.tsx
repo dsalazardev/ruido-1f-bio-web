@@ -22,7 +22,7 @@ const CasosEstudioSection = ({ setSectionRef, onImageClick }: { setSectionRef: (
         <section
             id="casos-estudio"
             ref={setSectionRef}
-            className="w-full"
+            className="w-full min-h-screen flex flex-col justify-center"
         >
             <FadeInSection>
                 <div className="container mx-auto">

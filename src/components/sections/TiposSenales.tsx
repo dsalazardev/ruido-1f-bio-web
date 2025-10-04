@@ -15,7 +15,7 @@ const TiposSenalesSection = ({ setSectionRef }: { setSectionRef: (el: HTMLElemen
         <section
             id="tipos-senales"
             ref={setSectionRef}
-            className="w-full"
+            className="w-full min-h-screen flex flex-col justify-center"
         >
             <FadeInSection>
                 <div className="container mx-auto">

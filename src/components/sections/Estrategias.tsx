@@ -11,7 +11,7 @@ const EstrategiasSection = ({ setSectionRef, onImageClick }: { setSectionRef: (e
         <section
             id="estrategias"
             ref={setSectionRef}
-            className="w-full"
+            className="w-full min-h-screen flex flex-col justify-center"
         >
             <FadeInSection>
                 <div className="container mx-auto">
