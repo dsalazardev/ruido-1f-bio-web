@@ -1,11 +1,11 @@
-import { GitMerge, Layers, CheckShield } from "lucide-react";
+import { GitMerge, Layers, ShieldCheck } from "lucide-react";
 import FadeInSection from "@/components/utils/FadeInSection";
 import { conclusionsContent } from "@/lib/content";
 
 const icons = {
   "Doble Naturaleza": <GitMerge className="text-primary w-8 h-8 flex-shrink-0 mt-1" />,
   "Enfoque Jerárquico": <Layers className="text-primary w-8 h-8 flex-shrink-0 mt-1" />,
-  "Impacto Crítico": <CheckShield className="text-primary w-8 h-8 flex-shrink-0 mt-1" />,
+  "Impacto Crítico": <ShieldCheck className="text-primary w-8 h-8 flex-shrink-0 mt-1" />,
 };
 
 type IconKey = keyof typeof icons;
