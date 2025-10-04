@@ -62,7 +62,7 @@ export default function Header({ isPresentationMode }: HeaderProps) {
     >
       <div className="container mx-auto flex justify-between items-center">
         <Link href="#home" className="text-lg font-bold text-foreground">
-          Signal Clarity
+          Comunicación de Datos
         </Link>
         <nav className="hidden md:flex space-x-6 text-muted-foreground">
           {NAV_LINKS.map((link) => (
