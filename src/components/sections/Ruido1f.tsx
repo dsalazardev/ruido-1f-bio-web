@@ -29,8 +29,10 @@ const Ruido1fSection = ({ setSectionRef }: { setSectionRef: (el: HTMLElement | n
                                     <CardContent>
                                         <p>
                                             {def.text}
-                                            {def.formula && <MathJaxWrapper content={def.formula} />}
-                                            {def.textAfter && def.textAfter}
+                                            {def.formula && (
+                                                <MathJaxWrapper content={`${def.formula}${def.textAfter || ''}`} />
+                                            )}
+                                            {!def.formula && def.textAfter}
                                         </p>
                                     </CardContent>
                                 </Card>
