@@ -4,7 +4,7 @@ export const homeContent = {
     subtitle: "en Señales Biomédicas",
     authors: "Autores: Daner Alejandro Salazar Colorado, Jaime Andres Cardona Diaz",
     date: "Fecha: 04 de Octubre de 2025",
-    course: "Presentación Académica - Curso de Bioinstrumentación",
+    course: "Presentación Académica - Ingenieria de Sistemas y Computación",
     downloadButton: "Descargar Informe",
     reportLink: "https://drive.google.com/drive/folders/1Hyh77mderBIQ1JdHRFEQ6aXZm02LiROW?usp=sharing",
     presentationButton: "Modo Presentación",
