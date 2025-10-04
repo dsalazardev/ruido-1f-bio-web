@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import Image from "next/image";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import { fullPageText } from "@/lib/content";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -203,6 +203,7 @@ export default function Home() {
       
       <Dialog open={!!modalImage} onOpenChange={() => setModalImage(null)}>
         <DialogContent className="max-w-4xl max-h-[90vh] p-0 bg-transparent border-0">
+           <DialogTitle className="sr-only">Imagen Ampliada</DialogTitle>
           {modalImage && (
             <Image
               src={modalImage}
