@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'Signal Clarity',
+  title: 'Comunicación de Datos',
   description: 'Análisis y Mitigación del Ruido de Parpadeo (1/f) en Señales Biomédicas',
 };
 
