@@ -6,7 +6,7 @@ export const homeContent = {
     date: "Fecha: 04 de Octubre de 2025",
     course: "Presentación Académica - Curso de Bioinstrumentación",
     downloadButton: "Descargar Informe",
-    reportLink: "Informe_Ruido_Parpadeo_Senales_Biomedicas.pdf",
+    reportLink: "https://drive.google.com/drive/folders/1Hyh77mderBIQ1JdHRFEQ6aXZm02LiROW?usp=sharing",
     presentationButton: "Modo Presentación",
 };
 
@@ -35,7 +35,7 @@ export const signalTypesContent = {
 export const noise1fContent = {
     title: "Ruido de Parpadeo (1/f) o Ruido Rosa",
     definitions: [
-        { title: "Definición", text: "Ruido con densidad espectral de potencia (PSD) inversamente proporcional a la frecuencia (", formula: "\\(PSD \\propto 1/f^\\alpha\\)", textAfter: ", con \\(\\alpha \\approx 1\\))." },
+        { title: "Definición", text: "Ruido con densidad espectral de potencia (PSD) inversamente proporcional a la frecuencia (", formula: String.raw`\(PSD \propto 1/f^\alpha\)`, textAfter: String.raw`, con \(\alpha \approx 1\)).` },
         { title: "Característica Espectral", text: "La mayor parte de su energía se concentra en las bajas frecuencias." },
         { title: "Diferencia Clave vs. Ruido Blanco", text: "El ruido blanco tiene potencia constante. El ruido 1/f domina a bajas frecuencias, donde reside información vital de señales como ECG y EEG." }
     ]

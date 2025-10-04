@@ -26,7 +26,7 @@ const HomeSection = ({ setSectionRef, onStartPresentation, className }: { setSec
                     </div>
                     <div className="mt-12 flex flex-col sm:flex-row justify-center items-center gap-4">
                         <Button asChild size="lg">
-                            <a href={homeContent.reportLink} download>
+                            <a href={homeContent.reportLink} target="_blank" rel="noopener noreferrer">
                                 <DownloadCloud />
                                 {homeContent.downloadButton}
                             </a>
