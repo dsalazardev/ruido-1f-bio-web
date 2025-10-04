@@ -2,18 +2,19 @@ import { Cpu, HeartPulse } from "lucide-react";
 import FadeInSection from "@/components/utils/FadeInSection";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { originContent } from "@/lib/content";
+import { cn } from "@/lib/utils";
 
 const icons = {
   electronic: <Cpu className="text-accent w-10 h-10" />,
   biological: <HeartPulse className="text-primary w-10 h-10" />,
 };
 
-const OrigenSection = ({ setSectionRef }: { setSectionRef: (el: HTMLElement | null) => void; onImageClick: (src: string) => void; }) => {
+const OrigenSection = ({ setSectionRef, className }: { setSectionRef: (el: HTMLElement | null) => void; onImageClick: (src: string) => void; className?: string; }) => {
     return (
         <section
             id="origen-ruido"
             ref={setSectionRef}
-            className="w-full min-h-screen flex flex-col justify-center"
+            className={cn("w-full min-h-screen flex flex-col justify-center", className)}
         >
             <FadeInSection>
                 <div className="container mx-auto">

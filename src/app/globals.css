@@ -109,8 +109,8 @@ body {
   section {
     transition: filter 0.3s ease-in-out;
   }
-  .presentation-mode-active section:not([style*="opacity: 1"]) {
-     filter: blur(8px) opacity(0.5);
+  .presentation-mode-active section.presentation-section:not(.active) {
+    display: none;
   }
   .presentation-section {
     height: 100vh;

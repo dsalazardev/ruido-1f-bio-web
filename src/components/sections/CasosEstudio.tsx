@@ -15,14 +15,14 @@ const caseTabs: { id: CaseKey; label: string }[] = [
     { id: "emg", label: "EMG" },
 ];
 
-const CasosEstudioSection = ({ setSectionRef, onImageClick }: { setSectionRef: (el: HTMLElement | null) => void; onImageClick: (src: string) => void; }) => {
+const CasosEstudioSection = ({ setSectionRef, className }: { setSectionRef: (el: HTMLElement | null) => void; onImageClick: (src: string) => void; className?: string; }) => {
     const [activeCase, setActiveCase] = useState<CaseKey>("ecg");
 
     return (
         <section
             id="casos-estudio"
             ref={setSectionRef}
-            className="w-full min-h-screen flex flex-col justify-center"
+            className={cn("w-full min-h-screen flex flex-col justify-center", className)}
         >
             <FadeInSection>
                 <div className="container mx-auto">

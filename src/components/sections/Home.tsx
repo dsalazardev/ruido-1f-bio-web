@@ -2,13 +2,14 @@ import { DownloadCloud, PlayCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import FadeInSection from "@/components/utils/FadeInSection";
 import { homeContent } from "@/lib/content";
+import { cn } from "@/lib/utils";
 
-const HomeSection = ({ setSectionRef, onStartPresentation }: { setSectionRef: (el: HTMLElement | null) => void; onStartPresentation?: () => void; onImageClick: (src: string) => void; }) => {
+const HomeSection = ({ setSectionRef, onStartPresentation, className }: { setSectionRef: (el: HTMLElement | null) => void; onStartPresentation?: () => void; onImageClick: (src: string) => void; className?: string; }) => {
     return (
         <section
             id="home"
             ref={setSectionRef}
-            className="min-h-screen flex items-center justify-center bg-background pt-16 w-full"
+            className={cn("min-h-screen flex items-center justify-center bg-background pt-16 w-full", className)}
         >
             <FadeInSection>
                 <div className="text-center p-8">

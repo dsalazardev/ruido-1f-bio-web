@@ -3,13 +3,14 @@ import PsdChart from "@/components/charts/PsdChart";
 import MathJaxWrapper from "@/components/utils/MathJaxWrapper";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { noise1fContent } from "@/lib/content";
+import { cn } from "@/lib/utils";
 
-const Ruido1fSection = ({ setSectionRef }: { setSectionRef: (el: HTMLElement | null) => void; onImageClick: (src: string) => void; }) => {
+const Ruido1fSection = ({ setSectionRef, className }: { setSectionRef: (el: HTMLElement | null) => void; onImageClick: (src: string) => void; className?: string; }) => {
     return (
         <section
             id="ruido-1f"
             ref={setSectionRef}
-            className="w-full min-h-screen flex flex-col justify-center"
+            className={cn("w-full min-h-screen flex flex-col justify-center", className)}
         >
             <FadeInSection>
                 <div className="container mx-auto">

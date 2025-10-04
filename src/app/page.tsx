@@ -33,6 +33,7 @@ type Section = {
     setSectionRef: (el: HTMLElement | null) => void;
     onImageClick: (src: string) => void;
     onStartPresentation?: () => void;
+    className?: string;
   }>;
 };
 
@@ -82,7 +83,14 @@ export default function Home() {
   };
 
   const updatePresentationView = useCallback((index: number) => {
-    sectionRefs[index]?.scrollIntoView({ behavior: "smooth", block: "start" });
+    const targetSection = sectionRefs[index];
+    if (targetSection && presentationContainerRef.current) {
+        const top = targetSection.offsetTop;
+        presentationContainerRef.current.scrollTo({
+            top: top,
+            behavior: 'smooth',
+        });
+    }
   }, [sectionRefs]);
 
   const handleNextSection = () => {
@@ -108,6 +116,37 @@ export default function Home() {
       document.body.style.overflow = "auto";
     }
   }, [isPresentationMode]);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (!isPresentationMode || !presentationContainerRef.current) return;
+      
+      const container = presentationContainerRef.current;
+      const scrollPosition = container.scrollTop;
+      const windowHeight = container.clientHeight;
+
+      const newCurrentSectionIndex = sectionRefs.findIndex(ref => {
+          if (!ref) return false;
+          const { offsetTop, offsetHeight } = ref;
+          return scrollPosition >= offsetTop - windowHeight / 2 && scrollPosition < offsetTop + offsetHeight - windowHeight / 2;
+      });
+
+      if (newCurrentSectionIndex !== -1 && newCurrentSectionIndex !== currentSectionIndex) {
+          setCurrentSectionIndex(newCurrentSectionIndex);
+      }
+    };
+
+    const container = presentationContainerRef.current;
+    if (isPresentationMode && container) {
+      container.addEventListener('scroll', handleScroll);
+    }
+
+    return () => {
+      if (container) {
+        container.removeEventListener('scroll', handleScroll);
+      }
+    };
+  }, [isPresentationMode, sectionRefs, currentSectionIndex]);
   
   const handleImageClick = (src: string) => {
     const foundImage = PlaceHolderImages.find(p => p.id === src);
@@ -136,6 +175,10 @@ export default function Home() {
               setSectionRef={(el) => setSectionRef(el, index)}
               onImageClick={handleImageClick}
               {...(id === "home" && { onStartPresentation: handleStartPresentation })}
+              className={cn({
+                "presentation-section": isPresentationMode,
+                "active": isPresentationMode && index === currentSectionIndex
+              })}
             />
           ))}
         </main>

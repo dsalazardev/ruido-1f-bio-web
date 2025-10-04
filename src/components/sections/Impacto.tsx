@@ -4,6 +4,7 @@ import FadeInSection from "@/components/utils/FadeInSection";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { impactContent } from "@/lib/content";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { cn } from "@/lib/utils";
 
 const icons = {
   "Diagnósticos Erróneos": <AlertTriangle className="mx-auto w-12 h-12 text-red-500 mb-4" />,
@@ -12,7 +13,7 @@ const icons = {
 };
 type IconKey = keyof typeof icons;
 
-const ImpactoSection = ({ setSectionRef, onImageClick }: { setSectionRef: (el: HTMLElement | null) => void; onImageClick: (src: string) => void; }) => {
+const ImpactoSection = ({ setSectionRef, onImageClick, className }: { setSectionRef: (el: HTMLElement | null) => void; onImageClick: (src: string) => void; className?: string; }) => {
     const ecgClean = PlaceHolderImages.find(p => p.id === 'ecg-clean');
     const ecgNoise = PlaceHolderImages.find(p => p.id === 'ecg-noise');
 
@@ -20,7 +21,7 @@ const ImpactoSection = ({ setSectionRef, onImageClick }: { setSectionRef: (el: H
         <section
             id="impacto"
             ref={setSectionRef}
-            className="w-full min-h-screen flex flex-col justify-center"
+            className={cn("w-full min-h-screen flex flex-col justify-center", className)}
         >
             <FadeInSection>
                 <div className="container mx-auto">

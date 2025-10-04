@@ -9,13 +9,14 @@ import {
 } from "@/components/ui/table";
 import { Card, CardContent } from "@/components/ui/card";
 import { signalTypesContent } from "@/lib/content";
+import { cn } from "@/lib/utils";
 
-const TiposSenalesSection = ({ setSectionRef }: { setSectionRef: (el: HTMLElement | null) => void; onImageClick: (src: string) => void; }) => {
+const TiposSenalesSection = ({ setSectionRef, className }: { setSectionRef: (el: HTMLElement | null) => void; onImageClick: (src: string) => void; className?: string; }) => {
     return (
         <section
             id="tipos-senales"
             ref={setSectionRef}
-            className="w-full min-h-screen flex flex-col justify-center"
+            className={cn("w-full min-h-screen flex flex-col justify-center", className)}
         >
             <FadeInSection>
                 <div className="container mx-auto">

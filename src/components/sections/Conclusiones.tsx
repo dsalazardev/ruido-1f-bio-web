@@ -1,6 +1,7 @@
 import { GitMerge, Layers, ShieldCheck } from "lucide-react";
 import FadeInSection from "@/components/utils/FadeInSection";
 import { conclusionsContent } from "@/lib/content";
+import { cn } from "@/lib/utils";
 
 const icons = {
   "Doble Naturaleza": <GitMerge className="text-primary w-8 h-8 flex-shrink-0 mt-1" />,
@@ -10,12 +11,12 @@ const icons = {
 
 type IconKey = keyof typeof icons;
 
-const ConclusionesSection = ({ setSectionRef }: { setSectionRef: (el: HTMLElement | null) => void; onImageClick: (src: string) => void; }) => {
+const ConclusionesSection = ({ setSectionRef, className }: { setSectionRef: (el: HTMLElement | null) => void; onImageClick: (src: string) => void; className?: string; }) => {
     return (
         <section
             id="conclusiones"
             ref={setSectionRef}
-            className="w-full min-h-screen flex flex-col justify-center"
+            className={cn("w-full min-h-screen flex flex-col justify-center", className)}
         >
             <FadeInSection>
                 <div className="container mx-auto">

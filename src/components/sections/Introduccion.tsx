@@ -2,13 +2,14 @@ import FadeInSection from "@/components/utils/FadeInSection";
 import SnrChart from "@/components/charts/SnrChart";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { introContent } from "@/lib/content";
+import { cn } from "@/lib/utils";
 
-const IntroduccionSection = ({ setSectionRef }: { setSectionRef: (el: HTMLElement | null) => void; onImageClick: (src: string) => void; }) => {
+const IntroduccionSection = ({ setSectionRef, className }: { setSectionRef: (el: HTMLElement | null) => void; onImageClick: (src: string) => void; className?: string; }) => {
     return (
         <section
             id="introduccion"
             ref={setSectionRef}
-            className="w-full min-h-screen flex flex-col justify-center"
+            className={cn("w-full min-h-screen flex flex-col justify-center", className)}
         >
             <FadeInSection>
                 <div className="container mx-auto">

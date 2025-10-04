@@ -2,6 +2,7 @@ import { BrainCircuit, FileSignature } from "lucide-react";
 import FadeInSection from "@/components/utils/FadeInSection";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { futureContent } from "@/lib/content";
+import { cn } from "@/lib/utils";
 
 const icons = {
   "Machine Learning": <BrainCircuit className="text-accent w-10 h-10" />,
@@ -10,12 +11,12 @@ const icons = {
 type IconKey = keyof typeof icons;
 
 
-const FuturoSection = ({ setSectionRef }: { setSectionRef: (el: HTMLElement | null) => void; onImageClick: (src: string) => void; }) => {
+const FuturoSection = ({ setSectionRef, className }: { setSectionRef: (el: HTMLElement | null) => void; onImageClick: (src: string) => void; className?: string; }) => {
     return (
         <section
             id="futuro"
             ref={setSectionRef}
-            className="w-full min-h-screen flex flex-col justify-center"
+            className={cn("w-full min-h-screen flex flex-col justify-center", className)}
         >
             <FadeInSection>
                 <div className="container mx-auto">
