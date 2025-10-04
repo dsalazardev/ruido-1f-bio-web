@@ -2,9 +2,15 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger, SheetClose } from "@/components/ui/sheet";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 import { NAV_LINKS } from "@/lib/constants";
 
@@ -52,6 +58,9 @@ export default function Header({ isPresentationMode }: HeaderProps) {
   if (isPresentationMode) {
     return null;
   }
+  
+  const mainLinks = NAV_LINKS.slice(0, 2);
+  const dropdownLinks = NAV_LINKS.slice(2);
 
   return (
     <header
@@ -64,18 +73,39 @@ export default function Header({ isPresentationMode }: HeaderProps) {
         <Link href="#home" className="text-lg font-bold text-foreground">
           Comunicación de Datos
         </Link>
-        <nav className="hidden md:flex space-x-6 text-muted-foreground">
-          {NAV_LINKS.map((link) => (
+        <nav className="hidden md:flex items-center space-x-2 text-muted-foreground">
+          {mainLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className={cn("hover:text-primary transition-colors", {
+              className={cn("px-4 py-2 rounded-md hover:text-primary transition-colors", {
                 "nav-active": activeLink === link.href,
               })}
             >
               {link.label}
             </Link>
           ))}
+           <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" className="px-4 py-2 flex items-center gap-1">
+                Secciones <ChevronDown className="h-4 w-4" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="bg-background">
+              {dropdownLinks.map((link) => (
+                 <DropdownMenuItem key={link.href} asChild>
+                    <Link
+                    href={link.href}
+                    className={cn("w-full text-left", {
+                      "nav-active": activeLink === link.href,
+                    })}
+                  >
+                    {link.label}
+                  </Link>
+                 </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
         </nav>
         <div className="md:hidden">
           <Sheet>
