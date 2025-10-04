@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 declare global {
   interface Window {
@@ -10,12 +10,22 @@ declare global {
 
 const MathJaxWrapper = ({ content }: { content: string }) => {
   const ref = useRef<HTMLSpanElement>(null);
+  const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
-    if (window.MathJax && ref.current) {
+    setIsClient(true);
+  }, []);
+
+  useEffect(() => {
+    if (isClient && window.MathJax && ref.current) {
         window.MathJax.typesetPromise([ref.current]).catch((err: any) => console.error('MathJax error:', err));
     }
-  }, [content]);
+  }, [content, isClient]);
+
+  // Render a placeholder or nothing on the server and initial client render
+  if (!isClient) {
+    return <span ref={ref}></span>;
+  }
 
   return <span ref={ref}>{content}</span>;
 };
